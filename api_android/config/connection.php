@@ -6,8 +6,8 @@ header('Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers
 
 $host = 'localhost';
 $username = 'root';
-$password = '';
-$database = 'reservasiservismobil';
+$password = 'root';
+$database = 'reservasiservismobilhengky';
 
 $conn = new mysqli($host, $username, $password, $database);
 

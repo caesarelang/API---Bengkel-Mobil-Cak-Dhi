@@ -35,18 +35,20 @@ $hashedPassword = password_hash($data['password'], PASSWORD_DEFAULT);
 $gender = $data['gender'] ?? 'M';
 $phone = $data['phone'] ?? null;
 $address = $data['address'] ?? null;
+$role = $data['role'] ?? 'customer'; // Default role customer
 
 // Insert customer baru
-$query = "INSERT INTO customers (name, username, email, password, gender, phone, address) VALUES (?, ?, ?, ?, ?, ?, ?)";
+$query = "INSERT INTO customers (name, username, email, password, gender, phone, address, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 $stmt = $conn->prepare($query);
-$stmt->bind_param('sssssss',
+$stmt->bind_param('ssssssss',
     $data['name'],
     $data['username'],
     $data['email'],
     $hashedPassword,
     $gender,
     $phone,
-    $address
+    $address,
+    $role
 );
 
 if ($stmt->execute()) {
@@ -58,7 +60,8 @@ if ($stmt->execute()) {
             'id' => $customerId,
             'name' => $data['name'],
             'username' => $data['username'],
-            'email' => $data['email']
+            'email' => $data['email'],
+            'role' => $role
         ]
     ]);
 } else {
@@ -66,4 +69,4 @@ if ($stmt->execute()) {
 }
 
 $conn->close();
-?> 
+?>

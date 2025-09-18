@@ -27,7 +27,7 @@ function sendWhatsAppNotification($conn, $customerId, $message) {
     }
     
     // Token API Fonnte
-    $token = "UPvy5unaoPHJggKLHW6V"; // Token API Fonnte
+    $token = "WGuz779GKoh9a7hoUMmx"; // Token API Fonnte
     
     $curl = curl_init();
     curl_setopt_array($curl, array(
